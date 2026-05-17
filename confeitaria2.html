@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dolce Heaven · Confeitaria artesanal premium</title>
+<meta name="description" content="Bolos personalizados, doces finos e sobremesas autorais feitas à mão com ingredientes premium." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --bg:#fbf7f2;--fg:#2d1a0e;--cocoa:#4a2e1f;--cream:#f7eede;
+  --rose:#f3c9cf;--rose-2:#e89aa3;--rose-3:#c96a78;
+  --gold:#c9a45c;--gold-2:#a8823f;--gold-3:#7a5e2a;
+  --muted:#8a7363;--border:#ebdfd0;--card:#ffffff;
+  --dark:#1e0f07;--dark-2:#2d1a0e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-color:var(--border)}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.font-d{font-family:'Cormorant Garamond',serif;letter-spacing:-.01em}
+ 
+/* Gradients & utils */
+.grad-gold{background:linear-gradient(135deg,#d9b06a,#a8823f)}
+.grad-rose{background:linear-gradient(135deg,#f3c9cf,#e89aa3)}
+.grad-dark{background:linear-gradient(160deg,#2d1a0e,#150a04)}
+.text-gold{color:var(--gold)}
+.tg-gold{background:linear-gradient(135deg,#d9b06a,#a8823f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tg-rose{background:linear-gradient(135deg,#d97a86,#a64953);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.65)}
+.glass-dark{background:rgba(30,15,7,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08)}
+.shadow-s{box-shadow:0 8px 32px -12px rgba(74,46,31,.18)}
+.shadow-m{box-shadow:0 16px 48px -18px rgba(74,46,31,.28)}
+.shadow-l{box-shadow:0 24px 60px -24px rgba(74,46,31,.38)}
+.shadow-glow{box-shadow:0 0 50px -8px rgba(201,164,92,.55)}
+.shadow-rose{box-shadow:0 0 60px -15px rgba(232,154,163,.5)}
+.divider-gold{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.rounded-pill{border-radius:9999px}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ 
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.4;transform:scale(1.12)}}
+@keyframes particle{0%,100%{transform:translateY(0) scale(1);opacity:.25}50%{transform:translateY(-28px) scale(1.2);opacity:.7}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(120%);opacity:0}}
+@keyframes cartBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes shimmer{to{background-position:200% center}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+ 
+.anim-float{animation:float 7s ease-in-out infinite}
+.anim-pulse{animation:pulse 9s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+ 
+/* ===== NAVBAR ===== */
+#nav{position:fixed;inset-x:0;top:0;z-index:100;padding:20px 0;transition:padding .4s}
+#nav.scrolled{padding:10px 0}
+#navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1280px;margin:0 auto;padding:0 24px}
+#navbar.glass{border-radius:9999px;padding:10px 24px}
+.logo-ring{display:grid;place-items:center;width:40px;height:40px;border-radius:9999px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:#fff;flex-shrink:0}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500;white-space:nowrap}
+nav.links{display:flex;align-items:center;gap:28px}
+nav.links a{font-size:.8rem;opacity:.75;transition:opacity .3s;position:relative}
+nav.links a::after{content:'';position:absolute;left:0;bottom:-3px;height:1px;width:0;background:var(--gold);transition:width .3s}
+nav.links a:hover{opacity:1}
+nav.links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn-cart{position:relative;display:flex;align-items:center;gap:8px;background:var(--fg);color:#fff;border:none;border-radius:9999px;padding:10px 18px 10px 14px;font-size:.8rem;font-weight:500;cursor:pointer;transition:transform .3s,background .3s;font-family:'DM Sans',sans-serif}
+.btn-cart:hover{transform:scale(1.04);background:var(--cocoa)}
+.cart-count{position:absolute;top:-6px;right:-6px;background:linear-gradient(135deg,#e89aa3,#c96a78);color:#fff;border-radius:9999px;width:20px;height:20px;font-size:.65rem;font-weight:700;display:grid;place-items:center;transition:all .3s;border:2px solid var(--bg)}
+.cart-count.bounce{animation:cartBounce .4s ease}
+.btn-order{background:linear-gradient(135deg,#d9b06a,#a8823f);color:#fff;border:none;border-radius:9999px;padding:10px 20px;font-size:.8rem;font-weight:500;cursor:pointer;transition:transform .3s,box-shadow .3s;font-family:'DM Sans',sans-serif}
+.btn-order:hover{transform:scale(1.05);box-shadow:0 0 30px -8px rgba(201,164,92,.7)}
+#mob-toggle{background:none;border:none;cursor:pointer;color:var(--fg);padding:6px}
+#mob-menu{display:none;flex-direction:column;gap:4px;max-width:1280px;margin:8px auto 0;padding:0 24px}
+#mob-menu.open{display:flex}
+#mob-menu-inner{border-radius:24px;padding:16px;overflow:hidden}
+#mob-menu-inner a{display:block;padding:12px 16px;font-size:.9rem;border-radius:16px;transition:background .2s}
+#mob-menu-inner a:hover{background:rgba(255,255,255,.6)}
+ 
+/* ===== CART DRAWER ===== */
+#cart-overlay{position:fixed;inset:0;background:rgba(30,15,7,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px)}
+#cart-overlay.open{opacity:1;pointer-events:all}
+#cart-drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);z-index:201;display:flex;flex-direction:column;overflow:hidden;transform:translateX(100%);transition:transform .45s cubic-bezier(.22,.68,0,1.2)}
+#cart-overlay.open #cart-drawer{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:24px 24px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cart-head h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff}
+.cart-close{background:rgba(255,255,255,.1);border:none;border-radius:9999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;color:#fff;transition:background .3s}
+.cart-close:hover{background:rgba(255,255,255,.2)}
+#cart-items{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+#cart-items::-webkit-scrollbar{width:4px}
+#cart-items::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+.cart-item{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border-radius:18px;padding:12px;border:1px solid rgba(255,255,255,.08);animation:dropIn .35s ease}
+.cart-item img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-var{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:2px}
+.cart-item-price{font-size:.85rem;color:#d9b06a;font-weight:600;margin-top:4px}
+.qty-ctrl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{background:rgba(255,255,255,.1);border:none;border-radius:9999px;width:26px;height:26px;display:grid;place-items:center;cursor:pointer;color:#fff;font-size:.9rem;transition:background .2s}
+.qty-btn:hover{background:rgba(255,255,255,.22)}
+.qty-val{color:#fff;font-size:.85rem;min-width:20px;text-align:center}
+.remove-item{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.35);padding:4px;border-radius:8px;transition:color .2s;flex-shrink:0}
+.remove-item:hover{color:#e89aa3}
+.cart-foot{padding:20px 24px 28px;border-top:1px solid rgba(255,255,255,.1)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cart-total-label{color:rgba(255,255,255,.6);font-size:.85rem}
+.cart-total-val{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff}
+.btn-checkout{width:100%;padding:16px;background:linear-gradient(135deg,#d9b06a,#a8823f);border:none;border-radius:16px;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .3s,box-shadow .3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-checkout:hover{transform:scale(1.02);box-shadow:0 0 40px -10px rgba(201,164,92,.7)}
+.btn-continue{width:100%;margin-top:10px;padding:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;color:rgba(255,255,255,.7);font-size:.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .3s}
+.btn-continue:hover{background:rgba(255,255,255,.12)}
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:rgba(255,255,255,.4)}
+.cart-empty svg{opacity:.35}
+.cart-empty p{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:rgba(255,255,255,.5)}
+ 
+/* ===== TOAST ===== */
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);z-index:300;background:var(--fg);color:#fff;border-radius:14px;padding:12px 20px;font-size:.85rem;display:flex;align-items:center;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.3);opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.22,.68,0,1.2);white-space:nowrap;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast span.icon{width:24px;height:24px;border-radius:9999px;display:grid;place-items:center;flex-shrink:0}
+ 
+/* ===== HERO ===== */
+#hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;padding-top:100px;
+  background:radial-gradient(1000px 600px at 85% 20%,rgba(243,201,207,.5),transparent 65%),
+            radial-gradient(700px 500px at 5% 85%,rgba(201,164,92,.25),transparent 65%),
+            linear-gradient(180deg,#fbf7f2 0%,#f4e8da 100%)}
+#particles{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+.particle{position:absolute;border-radius:9999px;animation:particle 7s ease-in-out infinite}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1280px;margin:0 auto;padding:60px 24px 80px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border-radius:9999px;padding:7px 16px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:24px}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);line-height:1.02;font-weight:400;margin-bottom:24px}
+.hero-sub{font-size:1rem;line-height:1.7;color:var(--muted);max-width:440px;margin-bottom:36px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:48px}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;padding:16px 32px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:transform .3s,box-shadow .3s}
+.btn-hero-primary{background:var(--fg);color:#fff}
+.btn-hero-primary:hover{transform:scale(1.04);box-shadow:0 12px 40px -12px rgba(30,15,7,.5)}
+.btn-hero-secondary{background:transparent;border:1.5px solid rgba(74,46,31,.2);color:var(--fg)}
+.btn-hero-secondary:hover{background:rgba(74,46,31,.06)}
+.social-proof{display:flex;align-items:center;gap:16px}
+.avatars{display:flex}
+.avatar{width:36px;height:36px;border-radius:9999px;border:2.5px solid var(--bg);margin-right:-10px;font-family:'Cormorant Garamond',serif;font-size:.9rem;display:grid;place-items:center;color:#fff;font-weight:600}
+.rating-stars{display:flex;align-items:center;gap:3px;color:var(--gold);margin-bottom:2px}
+.rating-text{font-size:.75rem;color:var(--muted)}
+.hero-img-wrap{position:relative}
+.hero-img-glow{position:absolute;inset:-24px;border-radius:2.5rem;background:linear-gradient(135deg,rgba(243,201,207,.5),rgba(201,164,92,.3));filter:blur(32px)}
+.hero-img{position:relative;overflow:hidden;border-radius:2.5rem;box-shadow:0 32px 80px -24px rgba(74,46,31,.4)}
+.hero-img img{width:100%;height:600px;object-fit:cover;display:block}
+.hero-chip{position:absolute;background:rgba(255,255,255,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:12px 16px;box-shadow:0 12px 40px -12px rgba(74,46,31,.25)}
+.hero-chip-tl{top:-12px;left:-16px}
+.hero-chip-br{bottom:-16px;right:-16px}
+.chip-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:6px}
+ 
+/* ===== SECTION COMMON ===== */
+.section{padding:96px 24px}
+.section-inner{max-width:1280px;margin:0 auto}
+.section-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.05;font-weight:400;margin-bottom:16px}
+.section-sub{font-size:.95rem;line-height:1.7;color:var(--muted);max-width:520px}
+ 
+/* ===== CATEGORIES BAR ===== */
+#categories{padding:0 24px 60px}
+#cats-inner{max-width:1280px;margin:0 auto}
+.cats-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.cats-scroll::-webkit-scrollbar{display:none}
+.cat-btn{flex-shrink:0;border:1.5px solid var(--border);background:#fff;border-radius:9999px;padding:9px 20px;font-size:.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--fg);transition:all .3s;white-space:nowrap;font-weight:500}
+.cat-btn:hover,.cat-btn.active{background:var(--fg);color:#fff;border-color:var(--fg)}
+ 
+/* ===== PRODUCTS ===== */
+#produtos{padding:60px 24px 96px}
+#produtos-inner{max-width:1280px;margin:0 auto}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px;margin-top:48px}
+.product-card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 8px 32px -12px rgba(74,46,31,.14);transition:transform .45s,box-shadow .45s;cursor:pointer;position:relative;display:flex;flex-direction:column}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 24px 56px -20px rgba(74,46,31,.32)}
+.product-img-wrap{position:relative;height:240px;overflow:hidden}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s}
+.product-card:hover .product-img-wrap img{transform:scale(1.08)}
+.product-badge{position:absolute;top:14px;left:14px;border-radius:9999px;padding:5px 12px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;z-index:1}
+.product-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,15,7,.45),transparent 50%);opacity:0;transition:opacity .45s}
+.product-card:hover .product-overlay{opacity:1}
+.product-actions{position:absolute;bottom:14px;right:14px;display:flex;gap:8px;opacity:0;transform:translateY(10px);transition:all .45s;z-index:2}
+.product-card:hover .product-actions{opacity:1;transform:translateY(0)}
+.btn-quick-view,.btn-add-cart{border:none;border-radius:9999px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;display:flex;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s}
+.btn-quick-view{background:rgba(255,255,255,.9);color:var(--fg);padding:8px 14px;font-size:.75rem}
+.btn-add-cart{background:linear-gradient(135deg,#d9b06a,#a8823f);color:#fff;padding:8px 16px;font-size:.75rem}
+.btn-quick-view:hover,.btn-add-cart:hover{transform:scale(1.05);box-shadow:0 8px 24px -8px rgba(0,0,0,.25)}
+.product-body{padding:20px 22px;flex:1;display:flex;flex-direction:column;gap:6px}
+.product-cat{font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-weight:600}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.45rem;line-height:1.15;font-weight:500;color:var(--fg)}
+.product-desc{font-size:.8rem;color:var(--muted);line-height:1.55;flex:1}
+.product-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 18px;border-top:1px solid rgba(235,223,208,.6)}
+.product-price-from{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:1px}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:500;background:linear-gradient(135deg,#d9b06a,#a8823f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-add-card{background:var(--fg);color:#fff;border:none;border-radius:9999px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;transition:all .3s;flex-shrink:0}
+.btn-add-card:hover{background:linear-gradient(135deg,#d9b06a,#a8823f);transform:scale(1.1);box-shadow:0 0 20px -5px rgba(201,164,92,.6)}
+ 
+/* ===== PRODUCT MODAL ===== */
+#modal-overlay{position:fixed;inset:0;z-index:150;background:rgba(20,10,4,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s;display:flex;align-items:center;justify-content:center;padding:24px}
+#modal-overlay.open{opacity:1;pointer-events:all}
+#product-modal{background:#fff;border-radius:32px;overflow:hidden;max-width:860px;width:100%;max-height:90vh;display:grid;grid-template-columns:1fr 1fr;transform:scale(.95) translateY(20px);transition:transform .45s cubic-bezier(.22,.68,0,1.2);overflow-y:auto;box-shadow:0 40px 100px -30px rgba(30,15,7,.5)}
+#modal-overlay.open #product-modal{transform:scale(1) translateY(0)}
+.modal-img{height:100%;min-height:400px;overflow:hidden;position:relative;flex-shrink:0}
+.modal-img img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:36px 36px 36px;overflow-y:auto;display:flex;flex-direction:column;gap:0}
+.modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.9);border:none;border-radius:9999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;transition:background .2s;z-index:10}
+.modal-close:hover{background:#fff}
+.modal-badge{display:inline-block;border-radius:9999px;padding:4px 12px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:14px}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:2rem;line-height:1.1;margin-bottom:10px}
+.modal-desc{font-size:.88rem;color:var(--muted);line-height:1.65;margin-bottom:24px}
+.modal-price-row{display:flex;align-items:flex-end;gap:10px;margin-bottom:24px}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:2.4rem;background:linear-gradient(135deg,#d9b06a,#a8823f);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.modal-price-label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.variant-label{font-size:.78rem;font-weight:600;color:var(--fg);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+.variant-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.variant-btn{border:1.5px solid var(--border);background:#fff;border-radius:12px;padding:7px 14px;font-size:.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--muted);transition:all .25s;font-weight:500}
+.variant-btn:hover{border-color:var(--gold);color:var(--fg)}
+.variant-btn.selected{border-color:var(--gold);background:linear-gradient(135deg,rgba(217,176,106,.12),rgba(168,130,63,.12));color:var(--gold-2);font-weight:600}
+.color-btn{width:36px;height:36px;border-radius:9999px;cursor:pointer;border:2.5px solid transparent;transition:all .25s;position:relative}
+.color-btn.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.3)}
+.qty-row{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.qty-label{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.qty-ctrl-lg{display:flex;align-items:center;gap:10px;background:var(--cream);border-radius:9999px;padding:4px}
+.qty-btn-lg{background:#fff;border:none;border-radius:9999px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px -4px rgba(74,46,31,.15)}
+.qty-btn-lg:hover{background:var(--fg);color:#fff}
+.qty-val-lg{font-family:'Cormorant Garamond',serif;font-size:1.2rem;min-width:28px;text-align:center}
+.modal-features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.modal-feat{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted)}
+.modal-feat svg{color:var(--gold);flex-shrink:0}
+.btn-add-modal{width:100%;padding:15px;background:linear-gradient(135deg,#2d1a0e,#150a04);color:#fff;border:none;border-radius:16px;font-size:.92rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .3s,box-shadow .3s;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-add-modal:hover{transform:scale(1.02);box-shadow:0 12px 40px -12px rgba(30,15,7,.5)}
+.btn-wishlist{margin-top:10px;width:100%;padding:12px;background:transparent;border:1.5px solid var(--border);border-radius:14px;font-size:.85rem;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-wishlist:hover{border-color:var(--rose-2);color:var(--rose-3);background:rgba(243,201,207,.1)}
+.btn-wishlist.liked{border-color:var(--rose-3);color:var(--rose-3);background:rgba(243,201,207,.15)}
+ 
+/* ===== ABOUT ===== */
+#sobre{background:rgba(247,238,222,.45);position:relative;overflow:hidden}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-glow{position:absolute;inset:-20px;border-radius:2.5rem;background:linear-gradient(135deg,rgba(243,201,207,.4),rgba(201,164,92,.25));filter:blur(24px)}
+.about-img{position:relative;overflow:hidden;border-radius:2.5rem;box-shadow:0 24px 64px -20px rgba(74,46,31,.35)}
+.about-img img{width:100%;height:520px;object-fit:cover}
+.about-stat{position:absolute;background:rgba(255,255,255,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:16px 20px;box-shadow:0 12px 40px -12px rgba(74,46,31,.2)}
+.about-stat-br{bottom:-20px;right:-12px}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2.2rem;background:linear-gradient(135deg,#d9b06a,#a8823f);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stat-label{font-size:.72rem;color:var(--muted);margin-top:4px;max-width:140px}
+.about-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.about-pill{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:12px 18px;box-shadow:0 4px 16px -6px rgba(74,46,31,.12);transition:transform .3s}
+.about-pill:hover{transform:translateY(-3px)}
+.pill-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--gold);background:rgba(201,164,92,.1);flex-shrink:0}
+.pill-text{font-size:.78rem;color:var(--muted);font-weight:500}
+ 
+/* ===== SPECIALTIES ===== */
+#especialidades{padding:96px 24px}
+.specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.spec-card{background:#fff;border-radius:24px;padding:28px 24px;border:1.5px solid var(--border);position:relative;overflow:hidden;transition:all .45s;cursor:default}
+.spec-card:hover{transform:translateY(-8px);box-shadow:0 20px 48px -18px rgba(74,46,31,.28);border-color:transparent}
+.spec-glow{position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:9999px;background:var(--gold);opacity:0;filter:blur(36px);transition:opacity .45s}
+.spec-card:hover .spec-glow{opacity:.25}
+.spec-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;transition:all .45s;margin-bottom:20px}
+.spec-card:hover .spec-icon{background:linear-gradient(135deg,#d9b06a,#a8823f);color:#fff}
+.spec-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin-bottom:8px}
+.spec-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+ 
+/* ===== GALLERY ===== */
+#galeria{background:rgba(247,238,222,.45);padding:96px 24px}
+.gallery-masonry{columns:3;column-gap:18px;margin-top:52px}
+.gallery-item{break-inside:avoid;margin-bottom:18px;border-radius:22px;overflow:hidden;cursor:pointer;position:relative}
+.gallery-item img{width:100%;display:block;transition:transform 1.4s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,15,7,.6),transparent 50%);opacity:0;transition:opacity .4s}
+.gallery-item:hover .gallery-ov{opacity:1}
+.gallery-label{position:absolute;bottom:14px;left:14px;color:#fff;opacity:0;transform:translateY(8px);transition:all .4s}
+.gallery-item:hover .gallery-label{opacity:1;transform:translateY(0)}
+.gallery-label p:first-child{font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+.gallery-label p:last-child{font-size:.7rem;opacity:.65;margin-top:2px}
+ 
+/* ===== TESTIMONIALS ===== */
+#depoimentos{padding:96px 24px}
+.testis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.testi-card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 8px 32px -12px rgba(74,46,31,.12);transition:all .45s;position:relative;overflow:hidden}
+.testi-card:hover{transform:translateY(-8px);box-shadow:0 20px 48px -18px rgba(74,46,31,.28)}
+.testi-quote-icon{position:absolute;top:20px;right:20px;color:rgba(201,164,92,.2)}
+.testi-stars{display:flex;gap:3px;color:var(--gold);margin-bottom:18px}
+.testi-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.65;color:var(--fg);opacity:.88;margin-bottom:22px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:44px;height:44px;border-radius:9999px;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:600;color:#fff;font-size:.9rem;flex-shrink:0}
+.testi-name{font-size:.88rem;font-weight:600;color:var(--fg)}
+.testi-role{font-size:.72rem;color:var(--muted);margin-top:1px}
+ 
+/* ===== FOOTER ===== */
+footer{position:relative;overflow:hidden;color:rgba(255,255,255,.75)}
+.foot-glow-1{position:absolute;top:-60px;left:1/3;width:280px;height:280px;border-radius:9999px;background:var(--gold);opacity:.1;filter:blur(56px)}
+.foot-glow-2{position:absolute;bottom:0;right:0;width:280px;height:280px;border-radius:9999px;background:var(--rose);opacity:.1;filter:blur(56px)}
+.foot-inner{max-width:1280px;margin:0 auto;padding:80px 24px 32px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px}
+.foot-brand p{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.7;margin-top:18px;max-width:320px}
+.social-row{display:flex;gap:10px;margin-top:22px}
+.social-btn{width:40px;height:40px;border-radius:9999px;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;color:rgba(255,255,255,.7);transition:all .3s;cursor:pointer}
+.social-btn:hover{background:linear-gradient(135deg,#d9b06a,#a8823f);color:#1e0f07;border-color:transparent}
+.foot-col h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#fff;margin-bottom:18px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.foot-col li{display:flex;align-items:flex-start;gap:10px;font-size:.83rem}
+.foot-col li svg{color:var(--gold);flex-shrink:0;margin-top:1px}
+.foot-bottom{max-width:1280px;margin:0 auto;padding:20px 24px 32px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08);font-size:.75rem;color:rgba(255,255,255,.4)}
+ 
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  nav.links,.btn-order{display:none!important}
+  .hero-grid{grid-template-columns:1fr;padding:40px 24px 60px}
+  .hero-img-wrap{display:none}
+  .about-grid,.specs-grid{grid-template-columns:1fr}
+  .gallery-masonry{columns:2}
+  .testis-grid{grid-template-columns:1fr}
+  #product-modal{grid-template-columns:1fr}
+  .modal-img{min-height:260px;max-height:300px}
+  .foot-inner{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .gallery-masonry{columns:1}
+  .products-grid{grid-template-columns:1fr}
+  .specs-grid{grid-template-columns:1fr 1fr}
+  .hero-h1{font-size:2.8rem}
+  .btn-hero{padding:13px 24px}
+}
+@media(min-width:901px){#mob-toggle{display:none}}
+</style>
+</head>
+<body>
+ 
+<!-- ===== NAVBAR ===== -->
+<header id="nav">
+  <div id="navbar">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+      <div class="logo-ring grad-gold shadow-glow">D</div>
+      <span class="logo-text">Dolce <span class="tg-gold">Heaven</span></span>
+    </a>
+    <nav class="links">
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#depoimentos">Depoimentos</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-cart" id="open-cart" onclick="openCart()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Carrinho
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="btn-order" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Encomendar</button>
+      <button id="mob-toggle" onclick="toggleMob()" style="background:none;border:none;cursor:pointer;padding:8px;color:var(--fg)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mob-menu">
+    <div id="mob-menu-inner" class="glass">
+      <a href="#produtos" onclick="closeMob()">🎂 Produtos</a>
+      <a href="#sobre" onclick="closeMob()">👩‍🍳 Sobre</a>
+      <a href="#especialidades" onclick="closeMob()">✨ Especialidades</a>
+      <a href="#galeria" onclick="closeMob()">📸 Galeria</a>
+      <a href="#depoimentos" onclick="closeMob()">💬 Depoimentos</a>
+      <button onclick="openCart();closeMob()" style="width:100%;margin-top:8px;padding:13px;background:var(--fg);color:#fff;border:none;border-radius:14px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px">
+        Ver Carrinho (<span id="mob-cart-count">0</span>)
+      </button>
+    </div>
+  </div>
+</header>
+ 
+<!-- ===== CART DRAWER ===== -->
+<div id="cart-overlay" onclick="closeCart()">
+  <div id="cart-drawer" class="grad-dark" onclick="event.stopPropagation()">
+    <div class="cart-head">
+      <div>
+        <h2>Meu Carrinho</h2>
+        <p id="cart-subtitle" style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:2px">0 itens</p>
+      </div>
+      <button class="cart-close" onclick="closeCart()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <p>Seu carrinho está vazio</p>
+        <button onclick="closeCart()" style="background:rgba(255,255,255,.1);border:none;border-radius:9999px;padding:9px 18px;color:rgba(255,255,255,.7);font-size:.8rem;cursor:pointer;font-family:'DM Sans',sans-serif">Ver produtos →</button>
+      </div>
+    </div>
+    <div class="cart-foot" id="cart-footer" style="display:none">
+      <div style="background:rgba(255,255,255,.05);border-radius:14px;padding:14px 16px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.45);margin-bottom:8px">
+          <span>Subtotal</span><span id="cart-sub">R$ 0,00</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.45);margin-bottom:8px">
+          <span>Entrega</span><span style="color:#6ee7b7">Grátis acima de R$ 120</span>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,.08);margin:10px 0"></div>
+        <div class="cart-total-row" style="margin-bottom:0">
+          <span class="cart-total-label" style="font-size:.85rem">Total</span>
+          <span class="cart-total-val" id="cart-total-val">R$ 0,00</span>
+        </div>
+      </div>
+      <button class="btn-checkout" onclick="checkout()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Finalizar Pedido
+      </button>
+      <button class="btn-continue" onclick="closeCart()">Continuar comprando</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== PRODUCT MODAL ===== -->
+<div id="modal-overlay" onclick="closeModal()">
+  <div id="product-modal" onclick="event.stopPropagation()">
+    <div class="modal-img" style="position:relative">
+      <button class="modal-close" onclick="closeModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img id="modal-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;min-height:400px" />
+    </div>
+    <div class="modal-body">
+      <span class="modal-badge grad-gold" id="modal-badge">Mais pedido</span>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <p class="modal-desc" id="modal-desc"></p>
+ 
+      <div id="modal-size-wrap">
+        <div class="variant-label">Tamanho</div>
+        <div class="variant-group" id="modal-sizes"></div>
+      </div>
+ 
+      <div id="modal-flavor-wrap" style="margin-top:0">
+        <div class="variant-label">Sabor</div>
+        <div class="variant-group" id="modal-flavors"></div>
+      </div>
+ 
+      <div id="modal-color-wrap" style="margin-top:0">
+        <div class="variant-label">Cor decoração</div>
+        <div class="variant-group" id="modal-colors"></div>
+      </div>
+ 
+      <div class="modal-price-row">
+        <div>
+          <span class="modal-price-label">a partir de</span>
+          <div class="modal-price" id="modal-price"></div>
+        </div>
+      </div>
+ 
+      <div class="qty-row">
+        <span class="qty-label">Quantidade</span>
+        <div class="qty-ctrl-lg">
+          <button class="qty-btn-lg" onclick="changeModalQty(-1)">−</button>
+          <span class="qty-val-lg" id="modal-qty">1</span>
+          <button class="qty-btn-lg" onclick="changeModalQty(1)">+</button>
+        </div>
+      </div>
+ 
+      <div class="modal-features" id="modal-features"></div>
+ 
+      <button class="btn-add-modal" onclick="addModalToCart()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Adicionar ao Carrinho
+      </button>
+      <button class="btn-wishlist" id="modal-wishlist" onclick="toggleWishlist()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        Salvar na lista de desejos
+      </button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== TOAST ===== -->
+<div id="toast">
+  <span class="icon grad-gold" style="color:#fff">✓</span>
+  <span id="toast-msg">Adicionado ao carrinho!</span>
+</div>
+ 
+<!-- ===== HERO ===== -->
+<section id="top">
+  <div id="hero">
+    <div id="particles"></div>
+    <div class="anim-pulse" style="pointer-events:none;position:absolute;top:-60px;left:-60px;width:300px;height:300px;border-radius:9999px;background:var(--rose);opacity:.35;filter:blur(60px)"></div>
+    <div class="anim-pulse" style="pointer-events:none;position:absolute;bottom:-40px;right:-40px;width:320px;height:320px;border-radius:9999px;background:var(--gold);opacity:.25;filter:blur(60px);animation-delay:2s"></div>
+ 
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="hero-badge glass shadow-s">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Confeitaria artesanal premium
+        </div>
+        <h1 class="hero-h1 reveal d1">
+          Transformamos<br/>
+          <em class="tg-rose">açúcar</em> em
+          <em class="tg-gold">arte</em> 🎂
+        </h1>
+        <p class="hero-sub reveal d2">Bolos autorais, doces finos e sobremesas feitas à mão com ingredientes selecionados. Um momento de café, um instante de céu.</p>
+        <div class="hero-cta reveal d3">
+          <button class="btn-hero btn-hero-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Encomende Agora
+          </button>
+          <a href="#galeria" class="btn-hero btn-hero-secondary">Ver galeria →</a>
+        </div>
+        <div class="social-proof reveal d4">
+          <div class="avatars">
+            <div class="avatar" style="background:linear-gradient(135deg,#f3c9cf,#e89aa3)">A</div>
+            <div class="avatar" style="background:linear-gradient(135deg,#d9b06a,#a8823f)">B</div>
+            <div class="avatar" style="background:linear-gradient(135deg,#f3c9cf,#e89aa3)">C</div>
+            <div class="avatar" style="background:linear-gradient(135deg,#d9b06a,#a8823f)">D</div>
+            <div class="avatar" style="background:linear-gradient(135deg,#c96a78,#a64953)">+</div>
+          </div>
+          <div>
+            <div class="rating-stars">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="rating-text">+2.400 clientes apaixonados</p>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="hero-img-wrap reveal d2">
+        <div class="hero-img-glow anim-pulse"></div>
+        <div class="hero-img anim-float">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80" alt="Bolo artesanal Dolce Heaven" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(30,15,7,.2),transparent 50%)"></div>
+        </div>
+        <div class="hero-chip hero-chip-tl glass shadow-m">
+          <div class="chip-icon grad-gold" style="border-radius:12px;width:40px;height:40px;display:grid;place-items:center;flex-shrink:0;color:#fff">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div style="margin-top:0;display:flex;flex-direction:column">
+            <span style="font-size:.68rem;color:var(--muted)">Feito à mão</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:.95rem">Hoje, fresquinho</span>
+          </div>
+        </div>
+        <div class="hero-chip hero-chip-br glass shadow-m" style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:.65rem;color:var(--muted)">Avaliação média</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;background:linear-gradient(135deg,#d9b06a,#a8823f);-webkit-background-clip:text;background-clip:text;color:transparent">4.9 ★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== CATEGORIES ===== -->
+<div id="categories">
+  <div id="cats-inner">
+    <div class="cats-scroll">
+      <button class="cat-btn active" data-cat="todos">Todos</button>
+      <button class="cat-btn" data-cat="bolos">🎂 Bolos</button>
+      <button class="cat-btn" data-cat="cupcakes">🧁 Cupcakes</button>
+      <button class="cat-btn" data-cat="doces">🍬 Doces Finos</button>
+      <button class="cat-btn" data-cat="tortas">🥧 Tortas</button>
+      <button class="cat-btn" data-cat="brownies">🍫 Brownies</button>
+      <button class="cat-btn" data-cat="especiais">✨ Especiais</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== PRODUCTS ===== -->
+<section id="produtos">
+  <div id="produtos-inner">
+    <div class="reveal">
+      <p class="section-label">Coleção</p>
+      <h2 class="section-title">Sabores para <em class="tg-rose">apaixonar</em></h2>
+      <p class="section-sub">Cada criação é pensada com calma. Uma curadoria de pequenos prazeres para tornar cada dia um pouco mais doce.</p>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+ 
+<!-- ===== ABOUT ===== -->
+<section id="sobre" class="section">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-glow anim-pulse"></div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80" alt="Confeiteira" />
+        </div>
+        <div class="about-stat about-stat-br glass shadow-m">
+          <div class="stat-val">12+</div>
+          <div class="stat-label">anos transformando datas em memórias</div>
+        </div>
+      </div>
+ 
+      <div class="reveal d2">
+        <p class="section-label">Nossa história</p>
+        <h2 class="section-title">Feito com <em class="tg-rose">amor</em>, servido com <em class="tg-gold">carinho</em>.</h2>
+        <div class="divider-gold" style="width:100px;margin:28px 0"></div>
+        <p style="color:var(--muted);line-height:1.75;font-size:.95rem">A Dolce Heaven nasceu numa cozinha pequena, com receitas de família e o sonho de criar momentos doces e memoráveis. Hoje, somos um ateliê de confeitaria onde cada bolo, cada doce e cada detalhe é pensado como uma carta de amor para quem o recebe.</p>
+        <p style="color:var(--muted);line-height:1.75;font-size:.95rem;margin-top:16px">Acreditamos no tempo certo das coisas — massas que descansam, chocolates que temperam, frutas no seu auge. Tudo lentamente, do jeito que sempre foi feito.</p>
+        <div class="about-pills">
+          <div class="about-pill">
+            <div class="pill-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+            <span class="pill-text">Receitas autorais</span>
+          </div>
+          <div class="about-pill">
+            <div class="pill-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+            <span class="pill-text">Premiada 2023</span>
+          </div>
+          <div class="about-pill">
+            <div class="pill-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 015 5c0 3-3 7-5 9-2-2-5-6-5-9a5 5 0 015-5z"/><circle cx="12" cy="7" r="2"/></svg></div>
+            <span class="pill-text">100% artesanal</span>
+          </div>
+          <div class="about-pill">
+            <div class="pill-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <span class="pill-text">Produção local</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== SPECIALTIES ===== -->
+<section id="especialidades" class="section">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto">
+      <p class="section-label">O que nos torna únicos</p>
+      <h2 class="section-title">Pequenos detalhes,<br/><em class="tg-gold">grandes sabores</em>.</h2>
+    </div>
+    <div class="specs-grid" id="spec-grid"></div>
+  </div>
+</section>
+ 
+<!-- ===== GALLERY ===== -->
+<section id="galeria" class="section" style="background:rgba(247,238,222,.45)">
+  <div class="section-inner">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px" class="reveal">
+      <div>
+        <p class="section-label">Galeria</p>
+        <h2 class="section-title">Um pouco do nosso <em class="tg-rose">ateliê</em></h2>
+      </div>
+      <p style="color:var(--muted);font-size:.88rem;max-width:300px;line-height:1.65">Inspire-se com criações reais entregues a clientes apaixonados pelo sabor e pela estética.</p>
+    </div>
+    <div class="gallery-masonry" id="gallery-grid"></div>
+  </div>
+</section>
+ 
+<!-- ===== TESTIMONIALS ===== -->
+<section id="depoimentos" class="section">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto">
+      <p class="section-label">Quem prova, ama</p>
+      <h2 class="section-title">Histórias <em class="tg-rose">doces</em> dos nossos clientes</h2>
+    </div>
+    <div class="testis-grid" id="testi-grid"></div>
+  </div>
+</section>
+ 
+<!-- ===== FOOTER ===== -->
+<footer class="grad-dark">
+  <div class="foot-glow-1"></div>
+  <div class="foot-glow-2"></div>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a href="#top" style="display:flex;align-items:center;gap:12px">
+        <div class="logo-ring grad-gold shadow-glow" style="width:44px;height:44px">D</div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#fff">Dolce <span class="tg-gold">Heaven</span></span>
+      </a>
+      <p>Confeitaria artesanal premium. Pequenas obras de arte feitas à mão para tornar seus momentos inesquecíveis.</p>
+      <div class="social-row">
+        <div class="social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div class="social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+        <div class="social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Visite-nos</h4>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Rua das Flores, 128 — Jardim Europa</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>ola@dolceheaven.com</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 10a19.79 19.79 0 01-3.07-8.67A2 2 0 013.62 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg><span>(11) 98765-4321</span></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Horários</h4>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div><p>Ter – Sex · 10h às 19h</p><p>Sáb · 10h às 17h</p><p style="opacity:.4;margin-top:4px">Dom e Seg · fechado</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© <span id="year"></span> Dolce Heaven. Todos os direitos reservados.</p>
+    <p>Feito com ♡ e baunilha</p>
+  </div>
+</footer>
+ 
+<script>
+// ===== DATA =====
+const PRODUCTS = [
+  {
+    id:1, name:"Bolo Red Velvet", cat:"bolos",
+    desc:"Camadas aveludadas de bolo vermelho com recheio de cream cheese artesanal e cobertura de buttercream sedoso.",
+    price:189, priceLabel:"R$ 189",
+    img:"https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80",
+    badge:"Mais pedido", badgeGrad:"linear-gradient(135deg,#d9b06a,#a8823f)",
+    sizes:["P (10cm)","M (15cm)","G (20cm)","GG (25cm)"],
+    flavors:["Red Velvet","Baunilha","Chocolate","Limão"],
+    colors:["#f3c9cf","#fff","#2d1a0e","#d9b06a","#e89aa3"],
+    features:["Ingredientes premium","Entrega no mesmo dia","Sem conservantes","Personalização inclusa"]
+  },
+  {
+    id:2, name:"Cupcakes Boutique", cat:"cupcakes",
+    desc:"Massa fofinha com buttercream artesanal em cores delicadas. Decorados à mão, cada cupcake é único.",
+    price:12, priceLabel:"R$ 12",
+    img:"https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&q=80",
+    badge:null,
+    sizes:["6 unidades","12 unidades","24 unidades"],
+    flavors:["Baunilha","Chocolate","Morango","Limão siciliano","Red velvet"],
+    colors:["#f3c9cf","#d9b06a","#e89aa3","#fff"],
+    features:["Decoração artesanal","Embalagem especial","Sem corantes artificiais","Personalizável"]
+  },
+  {
+    id:3, name:"Doces Finos", cat:"doces",
+    desc:"Macarons, brigadeiros gourmet e bombons com folha de ouro comestível. Um luxo a cada mordida.",
+    price:6, priceLabel:"R$ 6",
+    img:"https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=600&q=80",
+    badge:"Novo", badgeGrad:"linear-gradient(135deg,#f3c9cf,#e89aa3)",
+    sizes:["Caixa 12 un","Caixa 24 un","Caixa 36 un"],
+    flavors:["Brigadeiro belga","Trufa de limão","Macaron baunilha","Bombom maracujá"],
+    features:["Embalagem presente","Chocolate belga","Ouro comestível","Sem glúten disponível"]
+  },
+  {
+    id:4, name:"Torta Frutas", cat:"tortas",
+    desc:"Frutas da estação sobre creme pâtissière suave e base de massa amanteigada. Leveza e elegância.",
+    price:142, priceLabel:"R$ 142",
+    img:"https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&q=80",
+    badge:null,
+    sizes:["Pequena (6 fatias)","Média (10 fatias)","Grande (15 fatias)"],
+    flavors:["Morango","Mista tropical","Blueberry","Pêssego"],
+    features:["Frutas frescas","Creme artesanal","Sem conservantes","Preparo diário"]
+  },
+  {
+    id:5, name:"Brownies Premium", cat:"brownies",
+    desc:"Chocolate belga 70%, casquinha crocante e centro incrivelmente úmido. Vício garantido.",
+    price:18, priceLabel:"R$ 18",
+    img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80",
+    badge:"Favorito", badgeGrad:"linear-gradient(135deg,#a8823f,#7a5e2a)",
+    sizes:["1 unidade","Caixa 6","Caixa 12"],
+    flavors:["Chocolate puro","Nozes","Nutella","Caramelo salgado","Framboesa"],
+    features:["Chocolate belga","Textura perfeita","Caseiro diário","Crocante por fora"]
+  },
+  {
+    id:6, name:"Cheesecake NY", cat:"tortas",
+    desc:"Receita clássica nova-iorquina com cream cheese premium, base de biscoito amanteigado e calda artesanal.",
+    price:165, priceLabel:"R$ 165",
+    img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&q=80",
+    badge:null,
+    sizes:["P (6 fatias)","M (10 fatias)","G (14 fatias)"],
+    flavors:["Morango","Maracujá","Blueberry","Original","Caramelo"],
+    features:["Receita original","Cream cheese importado","Calda artesanal","Assado lentamente"]
+  },
+  {
+    id:7, name:"Macaron Coleção", cat:"doces",
+    desc:"Macarons franceses autênticos com recheios exclusivos. Casca crocante, interior macio. Edição limitada.",
+    price:9, priceLabel:"R$ 9",
+    img:"https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&q=80",
+    badge:"Edição limitada", badgeGrad:"linear-gradient(135deg,#d97a86,#a64953)",
+    sizes:["Caixa 6","Caixa 12","Caixa 24"],
+    flavors:["Lavanda","Rosa","Pistache","Caramelo","Baunilha","Framboesa"],
+    colors:["#f3c9cf","#e89aa3","#d9b06a","#9bcfb8","#b3a4d9"],
+    features:["Método francês","Amêndoas importadas","Recheio artesanal","Sem glúten"]
+  },
+  {
+    id:8, name:"Bolo de Casamento", cat:"especiais",
+    desc:"Criação exclusiva e totalmente personalizada para o dia mais especial. Consulte-nos para seu projeto único.",
+    price:680, priceLabel:"R$ 680",
+    img:"https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=600&q=80",
+    badge:"Sob encomenda", badgeGrad:"linear-gradient(135deg,#c9a45c,#a8823f)",
+    sizes:["Andares 1","Andares 2","Andares 3","Personalizado"],
+    flavors:["Baunilha","Chocolate belga","Morango","Maracujá","Limão","Combinado"],
+    colors:["#fff","#f3c9cf","#d9b06a","#c6d8c6","#e0d5c5"],
+    features:["Projeto exclusivo","Degustação inclusa","Entrega especial","Decoração personalizada"]
+  },
+];
+ 
+const SPECS = [
+  {icon:"🌿",title:"Ingredientes premium",desc:"Manteiga francesa, chocolate belga e baunilha de Madagascar selecionados."},
+  {icon:"🤲",title:"Produção artesanal",desc:"Cada peça é feita à mão, respeitando o tempo e a delicadeza de cada receita."},
+  {icon:"🚚",title:"Entrega cuidadosa",desc:"Embalagens térmicas e entrega no mesmo dia em toda a cidade com segurança."},
+  {icon:"🎨",title:"Personalização total",desc:"Do sabor à decoração, criamos uma experiência única e inesquecível para você."},
+];
+ 
+const GALLERY = [
+  {img:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80",h:320,label:"Bolos exclusivos"},
+  {img:"https://images.unsplash.com/photo-1587338207660-c73a2e43f41c?w=500&q=80",h:220,label:"Cupcakes boutique"},
+  {img:"https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=80",h:360,label:"Decoração floral"},
+  {img:"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80",h:260,label:"Doces finos"},
+  {img:"https://images.unsplash.com/photo-1506459225024-1428097a7e18?w=500&q=80",h:340,label:"Celebrações"},
+  {img:"https://images.unsplash.com/photo-1551301622-6fa51afe8cd8?w=500&q=80",h:240,label:"Tortas frescas"},
+];
+ 
+const TESTIS = [
+  {name:"Mariana Costa",role:"Casamento",ini:"MC",grad:"linear-gradient(135deg,#f3c9cf,#e89aa3)",quote:"O bolo de casamento foi simplesmente perfeito. Cada detalhe pensado com carinho, sabor inesquecível que nossos convidados ainda comentam."},
+  {name:"Rafael Lima",role:"Aniversário",ini:"RL",grad:"linear-gradient(135deg,#d9b06a,#a8823f)",quote:"Encomendei doces finos para um jantar importante e impressionei todos os convidados. Visual e sabor absolutamente de outro nível."},
+  {name:"Beatriz Almeida",role:"Cliente fiel",ini:"BA",grad:"linear-gradient(135deg,#f3c9cf,#c96a78)",quote:"Faço pedidos toda semana. A entrega é impecável, os brownies são viciantes e o atendimento é sempre muito humano e atencioso."},
+];
+ 
+// ===== CART STATE =====
+let cart = [];
+let modalProduct = null;
+let modalQty = 1;
+let modalVariants = {};
+let wishlist = new Set();
+ 
+function getCartCount(){return cart.reduce((s,i)=>s+i.qty,0)}
+function getCartTotal(){return cart.reduce((s,i)=>s+i.price*i.qty,0)}
+ 
+function updateCartUI(){
+  const count = getCartCount();
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('mob-cart-count').textContent = count;
+  document.getElementById('cart-subtitle').textContent = `${count} ${count===1?'item':'itens'}`;
+  const total = getCartTotal();
+  const fmt = v=>'R$ '+v.toFixed(2).replace('.',',');
+  document.getElementById('cart-sub').textContent = fmt(total);
+  document.getElementById('cart-total-val').textContent = fmt(total);
+  const empty = document.getElementById('cart-empty');
+  const footer = document.getElementById('cart-footer');
+  const itemsCont = document.getElementById('cart-items');
+  if(cart.length===0){
+    empty.style.display='flex'; footer.style.display='none';
+    itemsCont.innerHTML=''; itemsCont.appendChild(empty);
+  } else {
+    empty.style.display='none'; footer.style.display='block';
+    renderCartItems();
+  }
+}
+ 
+function renderCartItems(){
+  const cont = document.getElementById('cart-items');
+  cont.innerHTML = cart.map((item,idx)=>`
+    <div class="cart-item">
+      <img src="${item.img}" alt="${item.name}" />
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-var">${item.variant||''}</div>
+        <div class="cart-item-price">R$ ${(item.price*item.qty).toFixed(2).replace('.',',')}</div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeItem(${idx})" title="Remover">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      </button>
+    </div>
+  `).join('');
+}
+ 
+function changeQty(idx,delta){
+  cart[idx].qty = Math.max(1,cart[idx].qty+delta);
+  updateCartUI(); animateCount();
+}
+function removeItem(idx){
+  cart.splice(idx,1); updateCartUI(); animateCount();
+}
+function animateCount(){
+  const el = document.getElementById('cart-count');
+  el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce');
+}
+ 
+function addToCart(product, variant, qty){
+  const key = product.id+'-'+(variant||'');
+  const existing = cart.find(i=>i.key===key);
+  if(existing){ existing.qty+=qty; }
+  else { cart.push({key,name:product.name,img:product.img,price:product.price,qty,variant,id:product.id}); }
+  updateCartUI(); animateCount();
+  showToast(`${product.name} adicionado! 🎉`);
+}
+ 
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+ 
+function openCart(){
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCart(){
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function checkout(){
+  if(cart.length===0) return;
+  showToast('Redirecionando para pagamento...');
+  setTimeout(()=>{ closeCart(); showToast('✨ Pedido recebido! Entraremos em contato.'); cart=[]; updateCartUI(); },1800);
+}
+ 
+// ===== PRODUCT MODAL =====
+function openModal(productId){
+  const p = PRODUCTS.find(x=>x.id===productId);
+  if(!p) return;
+  modalProduct = p;
+  modalQty = 1;
+  modalVariants = {};
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-img').alt = p.name;
+  document.getElementById('modal-badge').textContent = p.badge||p.cat;
+  document.getElementById('modal-badge').style.background = p.badgeGrad||'linear-gradient(135deg,#d9b06a,#a8823f)';
+  if(!p.badge) document.getElementById('modal-badge').style.display='none';
+  else document.getElementById('modal-badge').style.display='inline-block';
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-price').textContent = p.priceLabel;
+  document.getElementById('modal-qty').textContent = 1;
+ 
+  // Sizes
+  const sw = document.getElementById('modal-size-wrap');
+  const sg = document.getElementById('modal-sizes');
+  if(p.sizes&&p.sizes.length){
+    sw.style.display='block';
+    sg.innerHTML = p.sizes.map((s,i)=>`<button class="variant-btn${i===0?' selected':''}" onclick="selectVariant('size',this,'${s}')">${s}</button>`).join('');
+    modalVariants.size = p.sizes[0];
+  } else { sw.style.display='none'; }
+ 
+  // Flavors
+  const fw = document.getElementById('modal-flavor-wrap');
+  const fg = document.getElementById('modal-flavors');
+  if(p.flavors&&p.flavors.length){
+    fw.style.display='block';
+    fg.innerHTML = p.flavors.map((f,i)=>`<button class="variant-btn${i===0?' selected':''}" onclick="selectVariant('flavor',this,'${f}')">${f}</button>`).join('');
+    modalVariants.flavor = p.flavors[0];
+  } else { fw.style.display='none'; }
+ 
+  // Colors
+  const cw = document.getElementById('modal-color-wrap');
+  const cg = document.getElementById('modal-colors');
+  if(p.colors&&p.colors.length){
+    cw.style.display='block';
+    cg.innerHTML = p.colors.map((c,i)=>`<button class="color-btn${i===0?' selected':''}" style="background:${c};border-color:${i===0?'var(--gold)':'transparent'}" onclick="selectColor(this,'${c}')"></button>`).join('');
+    modalVariants.color = p.colors[0];
+  } else { cw.style.display='none'; }
+ 
+  // Features
+  const ff = document.getElementById('modal-features');
+  if(p.features&&p.features.length){
+    ff.innerHTML = p.features.map(f=>`<div class="modal-feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>${f}</div>`).join('');
+  }
+ 
+  // Wishlist
+  const wb = document.getElementById('modal-wishlist');
+  if(wishlist.has(p.id)){ wb.classList.add('liked'); wb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> Na lista de desejos'; }
+  else { wb.classList.remove('liked'); wb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> Salvar na lista de desejos'; }
+ 
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function selectVariant(type, btn, val){
+  btn.closest('.variant-group').querySelectorAll('.variant-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  modalVariants[type] = val;
+}
+function selectColor(btn, val){
+  btn.closest('.variant-group').querySelectorAll('.color-btn').forEach(b=>{b.classList.remove('selected');b.style.borderColor='transparent'});
+  btn.classList.add('selected'); btn.style.borderColor='var(--gold)';
+  modalVariants.color = val;
+}
+function changeModalQty(d){
+  modalQty = Math.max(1,modalQty+d);
+  document.getElementById('modal-qty').textContent = modalQty;
+}
+function addModalToCart(){
+  if(!modalProduct) return;
+  const parts = [];
+  if(modalVariants.size) parts.push(modalVariants.size);
+  if(modalVariants.flavor) parts.push(modalVariants.flavor);
+  addToCart(modalProduct, parts.join(' · '), modalQty);
+  closeModal();
+}
+function toggleWishlist(){
+  if(!modalProduct) return;
+  const wb = document.getElementById('modal-wishlist');
+  if(wishlist.has(modalProduct.id)){
+    wishlist.delete(modalProduct.id);
+    wb.classList.remove('liked');
+    wb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> Salvar na lista de desejos';
+    showToast('Removido da lista de desejos');
+  } else {
+    wishlist.add(modalProduct.id);
+    wb.classList.add('liked');
+    wb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> Na lista de desejos';
+    showToast('Salvo na lista de desejos ♡');
+  }
+}
+ 
+// ===== RENDER PRODUCTS =====
+function renderProducts(cat='todos'){
+  const list = cat==='todos' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===cat);
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = list.map(p=>`
+    <article class="product-card reveal" onclick="openModal(${p.id})">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        <div class="product-overlay"></div>
+        ${p.badge?`<span class="product-badge" style="background:${p.badgeGrad}">${p.badge}</span>`:''}
+        <div class="product-actions">
+          <button class="btn-quick-view" onclick="event.stopPropagation();openModal(${p.id})">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Ver detalhes
+          </button>
+          <button class="btn-add-cart" onclick="event.stopPropagation();addToCart(${JSON.stringify(p).replace(/"/g,"'")},null,1)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Adicionar
+          </button>
+        </div>
+      </div>
+      <div class="product-body">
+        <span class="product-cat">${p.cat}</span>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+      </div>
+      <div class="product-foot">
+        <div>
+          <span class="product-price-from">a partir de</span>
+          <span class="product-price">${p.priceLabel}</span>
+        </div>
+        <button class="btn-add-card" onclick="event.stopPropagation();addToCart({id:${p.id},name:'${p.name}',img:'${p.img}',price:${p.price}},null,1)" title="Adicionar ao carrinho">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </button>
+      </div>
+    </article>
+  `).join('')+`
+    <div class="product-card reveal" style="background:linear-gradient(160deg,#2d1a0e,#150a04);cursor:default">
+      <div style="padding:36px 32px;display:flex;flex-direction:column;height:100%;justify-content:space-between">
+        <div>
+          <p style="font-size:.7rem;text-transform:uppercase;letter-spacing:.3em;color:var(--gold);margin-bottom:14px">Sob encomenda</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff;line-height:1.15;margin-bottom:14px">Crie a sua sobremesa dos sonhos</h3>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.65">Conte-nos a ocasião, o sabor e o estilo. Desenhamos uma criação única e exclusiva para o seu momento especial.</p>
+        </div>
+        <button onclick="showToast('Em breve! Entre em contato pelo Instagram 📸')" style="margin-top:32px;width:fit-content;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);color:var(--fg);border:none;border-radius:9999px;padding:12px 22px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .3s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+          Falar com a confeiteira →
+        </button>
+      </div>
+    </div>
+  `;
+  // re-observe
+  document.querySelectorAll('.product-card.reveal').forEach(el=>{
+    el.classList.remove('in'); io.observe(el);
+  });
+}
+ 
+// ===== CATEGORY FILTER =====
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.cat);
+  });
+});
+ 
+// ===== RENDER SPECS =====
+document.getElementById('spec-grid').innerHTML = SPECS.map(s=>`
+  <div class="spec-card reveal">
+    <div class="spec-glow"></div>
+    <div class="spec-icon" style="background:rgba(201,164,92,.1);color:var(--gold);font-size:1.5rem">${s.icon}</div>
+    <h3 class="spec-title">${s.title}</h3>
+    <p class="spec-desc">${s.desc}</p>
+  </div>
+`).join('');
+ 
+// ===== RENDER GALLERY =====
+document.getElementById('gallery-grid').innerHTML = GALLERY.map(g=>`
+  <div class="gallery-item reveal">
+    <div style="height:${g.h}px">
+      <img src="${g.img}" alt="${g.label}" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+      <div class="gallery-ov"></div>
+      <div class="gallery-label">
+        <p>${g.label}</p>
+        <p>Dolce Heaven</p>
+      </div>
+    </div>
+  </div>
+`).join('');
+ 
+// ===== RENDER TESTIS =====
+document.getElementById('testi-grid').innerHTML = TESTIS.map(t=>`
+  <div class="testi-card reveal">
+    <svg class="testi-quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+    <div class="testi-stars">
+      ${'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'.repeat(5)}
+    </div>
+    <p class="testi-text">"${t.quote}"</p>
+    <div class="testi-author">
+      <div class="testi-avatar" style="background:${t.grad}">${t.ini}</div>
+      <div>
+        <div class="testi-name">${t.name}</div>
+        <div class="testi-role">${t.role}</div>
+      </div>
+    </div>
+  </div>
+`).join('');
+ 
+// ===== PARTICLES =====
+const pc = document.getElementById('particles');
+for(let i=0;i<20;i++){
+  const s=document.createElement('span');
+  const sz=3+(i%5)*3;
+  const cols=['#c9a45c','#f3c9cf','rgba(255,255,255,.8)','#e89aa3'];
+  s.className='particle';
+  s.style.cssText=`left:${(i*53)%100}%;top:${(i*37)%100}%;width:${sz}px;height:${sz}px;background:${cols[i%4]};box-shadow:0 0 12px currentColor;color:${cols[i%4]};animation-delay:${(i%7)*.7}s;animation-duration:${6+(i%6)}s`;
+  pc.appendChild(s);
+}
+ 
+// ===== SCROLL REVEAL =====
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{rootMargin:'-40px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+ 
+// ===== NAVBAR =====
+const nav=document.getElementById('nav'), bar=document.getElementById('navbar');
+const onScroll=()=>{
+  if(window.scrollY>24){ nav.classList.add('scrolled'); bar.classList.add('glass','shadow-s'); }
+  else { nav.classList.remove('scrolled'); bar.classList.remove('glass','shadow-s'); }
+};
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+ 
+// ===== MOBILE MENU =====
+function toggleMob(){
+  const m=document.getElementById('mob-menu');
+  m.classList.toggle('open');
+}
+function closeMob(){
+  document.getElementById('mob-menu').classList.remove('open');
+}
+ 
+// ===== YEAR =====
+document.getElementById('year').textContent = new Date().getFullYear();
+ 
+// ===== INIT =====
+renderProducts();
+updateCartUI();
+ 
+// Close modal on Escape
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closeModal(); closeCart(); }
+});
+</script>
+</body>
+</html>
